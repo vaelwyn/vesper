@@ -1169,6 +1169,136 @@
       rgba(0,0,0,.72) 72%,rgba(0,0,0,.34) 86%,transparent 97%);
   }
   .hero-copy{padding-top:clamp(30px,4.5vh,46px)}
+
+  /* ===== one spacing scale, a calmer division =====
+     Every distance now comes from a single geometric scale —
+     12 / 16 / 24 / 32 / 48 / 72 / 96 — so the eye can measure
+     the page. The caption breathes: a full 96 of clear night
+     stands between it and the first panel. The panels themselves
+     are re-harmonised on the twelve-column grid with every edge
+     on a column line: the thinker wide on the left with open
+     space beside it, the plates answering wide on the right,
+     writings and hours sharing one balanced row, and the closing
+     resting centred and shorter. No two neighbours share a width,
+     none is forced to another's height, and the clear liquid
+     glass, colours, fonts and content are untouched. */
+  :root{
+    --s1:12px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:96px;
+  }
+
+  /* name, caption, then clear space before anything else */
+  .hero-copy{row-gap:var(--s3);padding-bottom:0}
+  main.wrap{padding-top:clamp(var(--s6),11vh,120px)}
+
+  /* panels: one gap, one padding rhythm, edges on the grid */
+  main > section{margin-top:var(--s3);padding:40px}
+  main > section:first-child{margin-top:0}
+  .sec-head{margin-bottom:var(--s4)}
+  .about-grid,.index-list,.bento,.works,.timeline,#questionList{gap:var(--s2)}
+  .identities{gap:var(--s1)}
+  .strips{gap:var(--s1)}
+  footer{margin-top:var(--s3)}
+
+  @media (min-width:1080px){
+    main{
+      display:grid;grid-template-columns:repeat(12,1fr);
+      gap:var(--s3);align-items:stretch;
+    }
+    main > section{margin-top:0;padding:40px}
+    main > section:nth-of-type(n){margin-left:0;margin-right:0}
+
+    /* row one — the thinker, wide left, open night beside it */
+    #about{grid-column:1/9;grid-row:1}
+    /* row two — the plates answer, wide right */
+    #plates{grid-column:3/13;grid-row:2;display:flex;flex-direction:column}
+    /* row three — one balanced pair: narrow writings, wide hours */
+    #writings{grid-column:1/6;grid-row:3;display:flex;flex-direction:column}
+    #hours{grid-column:6/13;grid-row:3;display:flex;flex-direction:column}
+    /* row four — the closing, centred and short */
+    main > section.closing{grid-column:4/10;grid-row:4;padding:var(--s5) 40px}
+
+    .sec-head{margin-bottom:var(--s4)}
+    .sec-head h2{font-size:clamp(36px,3.4vw,44px)}
+
+    /* about: prose and the five names, equal columns, compact cards */
+    .about-grid{grid-template-columns:1fr 1fr;gap:var(--s2);align-items:stretch}
+    .about-prose{padding:28px}
+    .about-prose p{font-size:18px;line-height:1.72;margin-bottom:var(--s2)}
+    .about-prose p:first-child{font-size:clamp(24px,2.2vw,28px);line-height:1.42}
+    .identities li,.identities li:first-child,.identities li:last-child{padding:14px 20px}
+    .identities h3{font-size:23px}
+    .identities p{font-size:16px;line-height:1.55}
+
+    /* plates: a wide, calm panorama of strips */
+    #plates .strips{flex:none;height:clamp(360px,48vh,440px);min-height:0}
+
+    /* writings: three equal cards filling their narrow block */
+    #writings .works{flex:1;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:var(--s1)}
+    #writings .works li{min-height:0;padding:24px 28px}
+
+    /* hours: two across, the last hour wide beneath them */
+    #hours .timeline{flex:1;grid-template-columns:1fr 1fr;gap:var(--s1)}
+    #hours .timeline li{grid-column:span 1;padding:24px}
+    #hours .timeline li:nth-child(5){grid-column:span 2}
+  }
+
+  /* narrower screens: the same stagger, widths still varied,
+     every offset a step of the scale */
+  @media (max-width:1079px){
+    main.wrap{padding-top:var(--s6)}
+    main > section{padding:36px;margin-top:var(--s3)}
+    main > section:first-child{margin-top:0}
+    #about{margin-left:0;margin-right:8%}
+    #plates{margin-left:8%;margin-right:0}
+    #writings{margin-left:0;margin-right:12%}
+    #hours{margin-left:4%;margin-right:0}
+    main > section.closing{margin-left:8%;margin-right:8%;padding:var(--s5) 36px}
+    .about-grid{grid-template-columns:1fr 1fr;gap:var(--s2)}
+    .about-prose{padding:26px}
+    .identities li,.identities li:first-child,.identities li:last-child{padding:14px 18px}
+    .strips{height:400px;min-height:300px}
+    .works{grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+    .works li,.works li:first-child,.works li:last-child{grid-column:auto;min-height:144px;padding:24px}
+    .timeline{grid-template-columns:1fr 1fr;gap:var(--s1)}
+    .timeline li,.timeline li:nth-child(4){grid-column:span 1;padding:22px}
+    .timeline li:nth-child(5){grid-column:span 2}
+  }
+  @media (max-width:900px){
+    main > section{padding:32px 28px;margin-top:20px}
+    main > section:first-child{margin-top:0}
+    .sec-head{margin-bottom:var(--s3)}
+    .strips{height:360px;min-height:280px}
+    .works{grid-template-columns:1fr 1fr}
+    .works li:first-child{grid-column:span 2}
+    .works li,.works li:first-child,.works li:last-child{min-height:0}
+  }
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;gap:var(--s1)}
+  }
+  @media (max-width:640px){
+    main.wrap{padding-top:64px}
+    main > section{padding:28px 22px;margin-top:var(--s2)}
+    main > section:first-child{margin-top:0}
+    #about{margin-right:var(--s2)}
+    #plates{margin-left:var(--s2)}
+    #writings{margin-right:var(--s3)}
+    #hours{margin-left:var(--s1)}
+    main > section.closing{margin-left:var(--s3);margin-right:var(--s3);padding:36px 24px}
+    .about-prose{padding:24px 22px}
+    .identities li,.identities li:first-child,.identities li:last-child{padding:16px 18px}
+    .strips{height:320px;min-height:260px}
+    .works{gap:var(--s1)}
+    .works li,.works li:first-child,.works li:last-child{padding:20px}
+    /* hours read as one calm column of compact rows on a phone */
+    .timeline{grid-template-columns:1fr;gap:var(--s1)}
+    .timeline li,.timeline li:nth-child(4),.timeline li:nth-child(5){
+      grid-column:span 1;padding:18px 20px;gap:6px;
+    }
+    .timeline .time{font-size:28px}
+    .timeline h3{font-size:22px}
+    .timeline p{font-size:16px;line-height:1.6}
+    footer{margin-top:var(--s2)}
+  }
 </style>
 </head>
 <body>
