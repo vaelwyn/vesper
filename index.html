@@ -1499,7 +1499,6 @@
   .channel-name em{font-style:italic}
   .channel-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
   .channel-note{margin:0;font-style:italic;font-size:17px;line-height:1.6;color:var(--muted)}
-  .channel-arrow{font-style:italic;font-size:24px;line-height:1;color:var(--gold)}
 
   @media (min-width:1080px){
     /* the book stands tall beside thinker and writings, as the plates did */
@@ -1542,36 +1541,37 @@
     a.channel-card{transition:none}
   }
 
-  /* ===== three sections, channels enlarged, navigation =====
+  /* ===== three sections, channels enlarged =====
      Writings & research and the closing conversation are gone.
      What remains interlocks with no void: the thinker wide beside
      the works, then the channels taking the full width beneath
      them — a step larger in panel, cards and type, on the same
-     spacing scale. Liquid-glass buttons under the caption lead
-     to each of the three sections. */
-  .hero-nav{
-    grid-column:1/13;display:flex;flex-wrap:wrap;gap:var(--s2);
-    margin-top:var(--s1);
-    margin-left:calc(
-      max(clamp(20px,2.2vw,32px), calc(env(safe-area-inset-left,0px) + 16px))
-      - max(0px, (100vw - var(--col)) / 2)
-      - var(--gutter)
-    );
-  }
-  .hero-nav .liquid-btn{flex:0 1 236px;min-width:0;padding:16px 28px;gap:10px}
-  .hero-nav .nav-no{color:var(--gold);letter-spacing:.14em}
-  .hero-nav .liquid-btn.is-active{border-color:rgba(198,161,91,.75);color:#FFF6E3}
-  html.js:not(.intro-skip) .hero-nav .liquid-btn{
-    clip-path:inset(0 0 100% 0);transform:translateY(26px);
-  }
-  html.intro-play .hero-nav .liquid-btn{animation:maskRise .8s cubic-bezier(.22,1,.36,1) both}
-  html.intro-play .hero-nav .liquid-btn:nth-child(1){animation-delay:2.62s}
-  html.intro-play .hero-nav .liquid-btn:nth-child(2){animation-delay:2.74s}
-  html.intro-play .hero-nav .liquid-btn:nth-child(3){animation-delay:2.86s}
-  html.intro-skip .hero-nav .liquid-btn{clip-path:none;transform:none}
+     spacing scale. No buttons stand under the caption; each
+     channel card carries its own liquid-glass button instead. */
 
-  /* the nav takes the space the long pause held; one step remains */
-  main.wrap{padding-top:var(--s5)}
+  /* the caption breathes again before the first panel */
+  main.wrap{padding-top:clamp(var(--s6),11vh,120px)}
+
+  /* the channel button: full width of its card, where the arrow stood */
+  .channel-foot{flex-direction:column;align-items:stretch;gap:20px}
+  .channel-card:not(.is-empty) .mono{color:var(--gold)}
+  .channel-btn{width:100%;min-width:0;min-height:52px;padding:14px 24px}
+  .channel-btn:disabled{
+    cursor:not-allowed;opacity:.42;color:var(--silver);
+  }
+  .channel-btn:disabled:hover{
+    transform:none;border-color:rgba(255,255,255,.30);
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.045) 42%,rgba(255,255,255,.01) 62%,rgba(0,0,0,.28) 100%),
+      linear-gradient(180deg,#161616 0%,#090909 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.65),inset 0 10px 18px -10px rgba(255,255,255,.45),
+      inset 1px 0 1px rgba(255,255,255,.22),inset -1px 0 1px rgba(255,255,255,.22),
+      inset 0 -1px 1px rgba(255,255,255,.20),inset 0 -12px 20px -14px rgba(255,255,255,.30),
+      0 20px 44px rgba(0,0,0,.60);
+  }
+  .channel-btn:disabled:hover::after{transform:translateX(-65%)}
+  .channel-btn:disabled .arrow{color:var(--muted)}
 
   /* channels, a step larger at every width */
   #channels{padding:clamp(40px,4.6vw,52px)}
@@ -1580,7 +1580,6 @@
   .channel-card{min-height:248px;padding:32px;border-radius:20px;gap:32px}
   .channel-name{font-size:clamp(29px,3vw,38px)}
   .channel-note{font-size:18.5px}
-  .channel-arrow{font-size:28px}
 
   @media (min-width:1080px){
     /* row one — thinker wide, works beside it; row two — channels full width */
@@ -1591,31 +1590,23 @@
     .channel-list{grid-auto-rows:1fr}
   }
   @media (max-width:1079px){
-    main.wrap{padding-top:var(--s5)}
+    main.wrap{padding-top:var(--s6)}
   }
   @media (max-width:900px){
-    .hero-nav{grid-column:1/-1}
-    .hero-nav .liquid-btn{flex:1 1 0;padding:16px 18px}
     #channels{padding:36px 28px}
     .channel-list{gap:var(--s1)}
     .channel-card{min-height:208px;padding:26px}
     .channel-name{font-size:clamp(26px,4.6vw,32px)}
   }
   @media (max-width:640px){
-    main.wrap{padding-top:var(--s4)}
-    .hero-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .hero-nav .liquid-btn{
-      min-height:52px;padding:14px 6px;
-      font-size:10px;letter-spacing:.12em;gap:6px;
-    }
-    .hero-nav .nav-no{display:none}
+    main.wrap{padding-top:64px}
     #channels{padding:32px 22px}
+    /* one card per row, so each channel button keeps its full width */
+    .channel-list{grid-template-columns:1fr}
+    .channel-list li:first-child{grid-column:span 1}
     .channel-card{min-height:184px;padding:24px;gap:24px}
     .channel-name{font-size:25px}
     .channel-note{font-size:17px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .hero-nav .liquid-btn{animation:none;clip-path:none;transform:none}
   }
 </style>
 </head>
@@ -1661,11 +1652,6 @@
         stays awake with the oldest questions — <em>what is man, what is time,
         and why is there something rather than nothing?</em></p>
       </div>
-      <nav class="hero-nav" aria-label="Sections">
-        <a class="liquid-btn" href="#about"><span class="nav-no">§ 01</span><span>Thinker</span><span class="arrow" aria-hidden="true">&darr;</span></a>
-        <a class="liquid-btn" href="#book"><span class="nav-no">§ 02</span><span>Works</span><span class="arrow" aria-hidden="true">&darr;</span></a>
-        <a class="liquid-btn" href="#channels"><span class="nav-no">§ 03</span><span>Channels</span><span class="arrow" aria-hidden="true">&darr;</span></a>
-      </nav>
     </div>
   </div>
 </header>
@@ -1712,24 +1698,24 @@
     <div class="sec-head reveal"><span class="no">§ 03</span><h2>The <em>channels</em></h2></div>
     <ul class="channel-list reveal-stagger">
       <li>
-        <a class="channel-card" href="https://t.me/vesper_eae" target="_blank" rel="noopener">
+        <div class="channel-card">
           <span class="mono">Telegram</span>
           <span class="channel-name">@vesper_eae</span>
-          <span class="channel-foot"><span class="channel-note">The channel of VEŠPER.</span><span class="channel-arrow" aria-hidden="true">&rarr;</span></span>
-        </a>
+          <span class="channel-foot"><span class="channel-note">The channel of VEŠPER.</span><a class="liquid-btn channel-btn" href="https://t.me/vesper_eae" target="_blank" rel="noopener"><span>Open channel</span><span class="arrow" aria-hidden="true">&rarr;</span></a></span>
+        </div>
       </li>
       <li>
         <div class="channel-card is-empty">
           <span class="mono">Channel</span>
           <span class="channel-name"><em>Another channel</em></span>
-          <p class="channel-note">Its name will take its place here.</p>
+          <span class="channel-foot"><span class="channel-note">Its name will take its place here.</span><button class="liquid-btn channel-btn" type="button" disabled aria-disabled="true"><span>Open channel</span><span class="arrow" aria-hidden="true">&rarr;</span></button></span>
         </div>
       </li>
       <li>
         <div class="channel-card is-empty">
           <span class="mono">Channel</span>
           <span class="channel-name"><em>A further channel</em></span>
-          <p class="channel-note">Yet to be named here.</p>
+          <span class="channel-foot"><span class="channel-note">Yet to be named here.</span><button class="liquid-btn channel-btn" type="button" disabled aria-disabled="true"><span>Open channel</span><span class="arrow" aria-hidden="true">&rarr;</span></button></span>
         </div>
       </li>
     </ul>
@@ -1820,26 +1806,6 @@
     startIntro();
     window.addEventListener("pageshow", function(e){
       if (e.persisted) playIntro(); /* back/forward-cache restore replays the entrance */
-    });
-  }
-
-  /* navigation: the button of the section in view carries the gold edge */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".hero-nav a"));
-  if (navLinks.length && "IntersectionObserver" in window){
-    var spy = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (!en.isIntersecting) return;
-        navLinks.forEach(function(link){
-          var current = link.getAttribute("href") === "#" + en.target.id;
-          link.classList.toggle("is-active", current);
-          if (current) link.setAttribute("aria-current", "true");
-          else link.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-38% 0px -52% 0px" });
-    ["about","book","channels"].forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) spy.observe(el);
     });
   }
 
