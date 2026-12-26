@@ -6,10 +6,12 @@
 <!-- ALPHA — site protection. This page is static: it holds no secrets, keys,
      tokens, forms or user data, so there is nothing here to steal. The policy
      below locks the browser to exactly what the page needs — its own two
-     scripts (by hash), its own styles, Google Fonts, its own images and the
-     site icon — and refuses everything else: no foreign scripts, frames,
-     objects, workers, forms or connections. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I3LgfzY9OFRDMthz6EgMBtxq5dlzlKESLISTKzB7kpM=' 'sha256-DcH1MPYCgPzPUmAJGi/v+LuXR/CApr8np/1TsnNilHQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; style-src-attr 'none'; font-src https://fonts.gstatic.com; img-src 'self' data: https://vaelwyn.github.io; connect-src https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
+     scripts (by hash), its own styles, the font files, its own images and
+     the site icon — and refuses everything else: no foreign scripts, frames,
+     objects, workers, forms or connections. The entrance is pure CSS and
+     the fonts swap in without blocking first paint, so neither depends on
+     a script running or a font arriving. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Uz2vQb0s28uWrIfdjW8iQNZbQ3yL96Nmqx49q3T9rE=' 'sha256-s1vkAt0AGb2RDUKDPng8UYdBG4aFpHS5xmulFyjSElE='; style-src 'unsafe-inline'; style-src-attr 'none'; font-src https://fonts.gstatic.com; img-src 'self' data: https://vaelwyn.github.io; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <!-- No device or browser capability is used, so every one is refused.
      Permissions-Policy, X-Content-Type-Options: nosniff and frame-ancestors
@@ -31,12 +33,14 @@
 <meta name="twitter:description" content="VEŠPER" />
 <meta name="twitter:image" content="https://vaelwyn.github.io/vesper/vesper-card.jpg" />
 <script>
-  document.documentElement.classList.add("js","intro-pending");
+  document.documentElement.classList.add("js");
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&family=Marcellus&display=swap" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="preload" as="font" type="font/woff2" crossorigin referrerpolicy="no-referrer" href="https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF81VvoK.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin referrerpolicy="no-referrer" href="https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF81WPoK7Es.woff2" />
 <style>
+  /* fonts swap in over the fallback serif — first paint never waits on them */
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtGmSq17w.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtGmSq17w.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3oQIwl5FgtIU.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 300; font-display: swap; src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3oQIwlBFgg.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iEq129k.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF81WPoK7Es.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url(https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF81VvoK.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   :root{
     --black:#050505;
     --cell:#0E0E0E;
@@ -181,9 +185,11 @@
   .cta-row{display:flex;flex-wrap:wrap;gap:16px;width:100%}
   .hero-cta-cell .liquid-btn{flex:1 1 0}
   /* ---- entrance: Skiper Words preloader x Motion clipWipe / split-text mask ----
-     black hold .3s -> VEŠPER letters mask-rise (stagger .04s) -> still hold ->
-     curtain lifts with a curved lower edge -> hero lines mask-rise, labels/buttons last.
-     Transform + clip-path only, ease-out, no overshoot. */
+     Pure CSS, unconditional: the curtain and its letters are in the markup
+     and the timeline starts at first paint on every load — no script, font
+     or image has to arrive first. Black hold .3s -> VEŠPER letters mask-rise
+     (stagger .04s) -> still hold -> curtain lifts with a curved lower edge
+     -> hero title and line mask-rise. Transform + clip-path only. */
   .curtain{
     position:fixed;z-index:60;left:-12%;right:-12%;top:0;
     height:calc(100dvh + 15vh);
@@ -191,7 +197,6 @@
     border-radius:0 0 50% 50% / 0 0 15vh 15vh;
     will-change:transform;
   }
-  html:not(.js) .curtain{display:none}
   .curtain-word{
     position:absolute;left:50%;top:calc(50dvh);
     transform:translate(-50%,-50%);
@@ -222,71 +227,68 @@
   }
   .lt-mask:last-child{margin-right:0}
   .lt{display:inline-block;will-change:transform}
-  html.js:not(.intro-skip) .lt{transform:translateY(115%)}
+  .lt{transform:translateY(115%)}
 
   /* hero content waits behind the curtain, masked */
-  html.js:not(.intro-skip) .hero-side > *,
-  html.js:not(.intro-skip) .hero-desc,
-  html.js:not(.intro-skip) .hero-cta-cell .liquid-btn,
-  html.js:not(.intro-skip) .corner{
+  .hero-side > *,
+  .hero-desc,
+  .hero-cta-cell .liquid-btn,
+  .corner{
     clip-path:inset(0 0 100% 0);transform:translateY(26px);
   }
 
-  /* the sequence — starts when JS adds .intro-play, immediately on load */
-  html.intro-play .curtain{animation:curtainLift .9s cubic-bezier(.76,0,.24,1) 1.78s both}
+  /* the sequence — animation delays run from first paint */
+  .curtain{animation:curtainLift .9s cubic-bezier(.76,0,.24,1) 1.78s both}
   @keyframes curtainLift{
     from{transform:translateY(0);visibility:visible}
     to{transform:translateY(-100%);visibility:hidden}
   }
-  html.intro-play .curtain-name .lt{animation:letterRise .68s cubic-bezier(.22,1,.36,1) both}
-  html.intro-play .curtain-name .lt-mask:nth-child(1) .lt{animation-delay:.30s}
-  html.intro-play .curtain-name .lt-mask:nth-child(2) .lt{animation-delay:.34s}
-  html.intro-play .curtain-name .lt-mask:nth-child(3) .lt{animation-delay:.38s}
-  html.intro-play .curtain-name .lt-mask:nth-child(4) .lt{animation-delay:.42s}
-  html.intro-play .curtain-name .lt-mask:nth-child(5) .lt{animation-delay:.46s}
-  html.intro-play .curtain-name .lt-mask:nth-child(6) .lt{animation-delay:.50s}
+  .curtain-name .lt{animation:letterRise .68s cubic-bezier(.22,1,.36,1) both}
+  .curtain-name .lt-mask:nth-child(1) .lt{animation-delay:.30s}
+  .curtain-name .lt-mask:nth-child(2) .lt{animation-delay:.34s}
+  .curtain-name .lt-mask:nth-child(3) .lt{animation-delay:.38s}
+  .curtain-name .lt-mask:nth-child(4) .lt{animation-delay:.42s}
+  .curtain-name .lt-mask:nth-child(5) .lt{animation-delay:.46s}
+  .curtain-name .lt-mask:nth-child(6) .lt{animation-delay:.50s}
   @keyframes letterRise{from{transform:translateY(115%)}to{transform:translateY(0)}}
-  html.intro-play .curtain-rule{animation:ruleDraw .8s cubic-bezier(.22,1,.36,1) .92s both}
+  .curtain-rule{animation:ruleDraw .8s cubic-bezier(.22,1,.36,1) .92s both}
   @keyframes ruleDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  html.intro-play .curtain-sub{animation:maskRise .7s cubic-bezier(.22,1,.36,1) 1.02s both}
+  .curtain-sub{animation:maskRise .7s cubic-bezier(.22,1,.36,1) 1.02s both}
   @keyframes maskRise{
     from{clip-path:inset(0 0 100% 0);transform:translateY(26px)}
     to{clip-path:inset(0 0 0 0);transform:translateY(0)}
   }
 
   /* hero reveal, overlapping the curtain lift */
-  html.intro-play .hero-media{animation:heroMediaIn 1.15s cubic-bezier(.22,1,.36,1) 1.86s both}
+  .hero-media{animation:heroMediaIn 1.15s cubic-bezier(.22,1,.36,1) 1.86s both}
   @keyframes heroMediaIn{
     from{clip-path:inset(0 0 12% 0);transform:translateY(28px)}
     to{clip-path:inset(0 0 0 0);transform:translateY(0)}
   }
-  html.intro-play .hero-title .lt{animation:letterRise .85s cubic-bezier(.22,1,.36,1) both}
-  html.intro-play .hero-title .lt-mask:nth-child(1) .lt{animation-delay:2.02s}
-  html.intro-play .hero-title .lt-mask:nth-child(2) .lt{animation-delay:2.06s}
-  html.intro-play .hero-title .lt-mask:nth-child(3) .lt{animation-delay:2.10s}
-  html.intro-play .hero-title .lt-mask:nth-child(4) .lt{animation-delay:2.14s}
-  html.intro-play .hero-title .lt-mask:nth-child(5) .lt{animation-delay:2.18s}
-  html.intro-play .hero-title .lt-mask:nth-child(6) .lt{animation-delay:2.22s}
-  html.intro-play .hero-side > *:nth-child(1){animation:maskRise .85s cubic-bezier(.22,1,.36,1) 2.24s both}
-  html.intro-play .hero-side > *:nth-child(2){animation:maskRise .85s cubic-bezier(.22,1,.36,1) 2.38s both}
-  html.intro-play .hero-desc{animation:maskRise .85s cubic-bezier(.22,1,.36,1) 2.46s both}
-  html.intro-play .corner{animation:maskRise .75s cubic-bezier(.22,1,.36,1) both}
-  html.intro-play .corner.tl{animation-delay:2.52s}
-  html.intro-play .corner.tr{animation-delay:2.58s}
-  html.intro-play .corner.bl{animation-delay:2.64s}
-  html.intro-play .corner.br{animation-delay:2.70s}
-  html.intro-play .hero-cta-cell .liquid-btn{animation:maskRise .8s cubic-bezier(.22,1,.36,1) both}
-  html.intro-play .hero-cta-cell .liquid-btn:nth-child(1){animation-delay:2.66s}
-  html.intro-play .hero-cta-cell .liquid-btn:nth-child(2){animation-delay:2.80s}
+  .hero-title .lt{animation:letterRise .85s cubic-bezier(.22,1,.36,1) both}
+  .hero-title .lt-mask:nth-child(1) .lt{animation-delay:2.02s}
+  .hero-title .lt-mask:nth-child(2) .lt{animation-delay:2.06s}
+  .hero-title .lt-mask:nth-child(3) .lt{animation-delay:2.10s}
+  .hero-title .lt-mask:nth-child(4) .lt{animation-delay:2.14s}
+  .hero-title .lt-mask:nth-child(5) .lt{animation-delay:2.18s}
+  .hero-title .lt-mask:nth-child(6) .lt{animation-delay:2.22s}
+  .hero-side > *:nth-child(1){animation:maskRise .85s cubic-bezier(.22,1,.36,1) 2.24s both}
+  .hero-side > *:nth-child(2){animation:maskRise .85s cubic-bezier(.22,1,.36,1) 2.38s both}
+  .hero-desc{animation:maskRise .85s cubic-bezier(.22,1,.36,1) 2.46s both}
+  .corner{animation:maskRise .75s cubic-bezier(.22,1,.36,1) both}
+  .corner.tl{animation-delay:2.52s}
+  .corner.tr{animation-delay:2.58s}
+  .corner.bl{animation-delay:2.64s}
+  .corner.br{animation-delay:2.70s}
+  .hero-cta-cell .liquid-btn{animation:maskRise .8s cubic-bezier(.22,1,.36,1) both}
+  .hero-cta-cell .liquid-btn:nth-child(1){animation-delay:2.66s}
+  .hero-cta-cell .liquid-btn:nth-child(2){animation-delay:2.80s}
 
-  /* skip / finished: everything settled, curtain gone */
-  html.intro-skip .curtain{display:none}
-  html.intro-skip .lt{transform:none}
-  html.intro-skip .hero-side > *,html.intro-skip .hero-desc,
-  html.intro-skip .hero-cta-cell .liquid-btn,html.intro-skip .corner{
-    clip-path:none;transform:none;
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes curtainFade{
+    from{opacity:1;visibility:visible}
+    to{opacity:0;visibility:hidden}
   }
-  html.intro-done .curtain{display:none}
 
   /* liquid glass buttons (kept) */
   .liquid-btn{
@@ -567,8 +569,14 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .curtain{display:none}
-    .hero-media,.corner,.lt,.hero-side > *,.hero-desc,.hero-cta-cell .liquid-btn{animation:none;clip-path:none;transform:none}
+    .curtain{animation:curtainFade .6s ease 1.15s both}
+    .curtain-name .lt{animation:fadeIn .5s ease both;transform:none}
+    .curtain-rule{transform:none;animation:fadeIn .5s ease .7s both}
+    .curtain-sub{clip-path:none;transform:none;animation:fadeIn .5s ease .8s both}
+    .hero-media{animation:fadeIn .6s ease 1.15s both}
+    .corner,.hero-side > *,.hero-cta-cell .liquid-btn{animation:fadeIn .6s ease 1.3s both;clip-path:none;transform:none}
+    .hero-title .lt{animation:fadeIn .6s ease 1.25s both;transform:none}
+    .hero-desc{animation:fadeIn .6s ease 1.4s both;clip-path:none;transform:none}
     html.js .reveal,html.js .reveal-stagger > *{opacity:1;clip-path:none;transform:none;filter:none;transition:none}
     .liquid-btn,.liquid-btn::after,.question-btn,.question-btn .mark,.question-body,.strip,.strip img,.index-list a{transition:none}
     .hero-media img,.moon-glow,.fog-band,.ambient .mist-blob,.ambient .star{animation:none}
@@ -1754,7 +1762,7 @@
 
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="curtain-word">
-    <p class="curtain-name" id="curtainName"></p>
+    <p class="curtain-name" aria-label="VEŠPER"><span class="lt-mask" aria-hidden="true"><span class="lt">V</span></span><span class="lt-mask" aria-hidden="true"><span class="lt">E</span></span><span class="lt-mask" aria-hidden="true"><span class="lt">Š</span></span><span class="lt-mask" aria-hidden="true"><span class="lt">P</span></span><span class="lt-mask" aria-hidden="true"><span class="lt">E</span></span><span class="lt-mask" aria-hidden="true"><span class="lt">R</span></span></p>
     <span class="curtain-rule"></span>
     <span class="curtain-sub">Evening — MMXXVI</span>
   </div>
@@ -1895,70 +1903,22 @@
   }, { threshold: 0.1 });
   document.querySelectorAll(".reveal, .reveal-stagger").forEach(function(el){ io.observe(el); });
 
-  /* ---- entrance sequence ----
-     Plays on every load. Starts at once (fonts get at most 350ms, and only
-     while the page is actually visible — a preloaded/hidden panel waits for
-     first visibility instead of playing unseen). Clicks, taps and scroll
-     attempts never skip it. Restoring from the back/forward cache replays it. */
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var root = document.documentElement;
-  var curtain = document.getElementById("curtain");
-  var introTimer = null;
-  function finishIntro(){
-    if (introTimer){ clearTimeout(introTimer); introTimer = null; }
-    root.classList.remove("intro-pending","intro-play");
-    root.classList.add("intro-skip"); /* settled states == final keyframes: no flash */
-    if (curtain) curtain.style.display = "none";
-  }
-  function playIntro(){
-    var name = document.getElementById("curtainName");
-    if (name && !name.children.length){
-      "VEŠPER".split("").forEach(function(ch){
-        var mask = document.createElement("span");
-        mask.className = "lt-mask";
-        var lt = document.createElement("span");
-        lt.className = "lt";
-        lt.textContent = ch;
-        mask.appendChild(lt);
-        name.appendChild(mask);
+  /* ---- entrance ----
+     Pure CSS (see the stylesheet): it plays at first paint on every load,
+     with no script, font or image involved. The one thing CSS cannot do
+     is replay after a back/forward-cache restore, so restart the same
+     animations there — an enhancement only, never a requirement. */
+  window.addEventListener("pageshow", function(e){
+    if (!e.persisted) return;
+    document.querySelectorAll(
+      ".curtain, .curtain-name .lt, .curtain-rule, .curtain-sub," +
+      " .hero-media, .hero-title .lt, .hero-desc"
+    ).forEach(function(el){
+      if (el.getAnimations) el.getAnimations().forEach(function(a){
+        a.cancel(); a.play();
       });
-    }
-    if (curtain) curtain.style.display = "";
-    root.classList.remove("intro-skip","intro-play");
-    root.classList.add("intro-pending");
-    void document.body.offsetHeight; /* commit masked start states before playing */
-    root.classList.remove("intro-pending");
-    root.classList.add("intro-play");
-    if (introTimer) clearTimeout(introTimer);
-    introTimer = setTimeout(finishIntro, 3750);
-  }
-  function startIntro(){
-    if (document.hidden){
-      document.addEventListener("visibilitychange", function onVis(){
-        if (!document.hidden){
-          document.removeEventListener("visibilitychange", onVis);
-          startIntro();
-        }
-      });
-      return;
-    }
-    var played = false;
-    function go(){ if (!played){ played = true; playIntro(); } }
-    if (document.fonts && document.fonts.ready){
-      document.fonts.ready.then(go);
-      setTimeout(go, 350); /* never hold the curtain on a slow font */
-    } else {
-      go();
-    }
-  }
-  if (reducedMotion){
-    finishIntro();
-  } else {
-    startIntro();
-    window.addEventListener("pageshow", function(e){
-      if (e.persisted) playIntro(); /* back/forward-cache restore replays the entrance */
     });
-  }
+  });
 
   /* ---- living background ---- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
