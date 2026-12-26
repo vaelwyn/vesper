@@ -1645,6 +1645,94 @@
   .channel-name{margin:0}
   .channel-handle{color:var(--gold)}
   .channel-card .channel-foot{margin-top:auto}
+
+  /* ===== distributed blocks, the book laid wide =====
+     The panels no longer interlock part-to-part. Each block stands
+     on its own with clear night around it, the three staggered
+     across the column — thinker to the left, the works answering
+     to the right, the channels settling back toward the left —
+     with a generous, even breath between them. The book turns
+     horizontal: its cover stands beside the title, the author and
+     the buttons, so the section is wide and short instead of a
+     tall column. Glass, colours, fonts and content untouched. */
+  main.wrap{
+    display:flex;flex-direction:column;
+    gap:clamp(56px,8vh,88px);
+  }
+  main > section{margin:0}
+  #about{align-self:flex-start;width:min(880px,88%)}
+  #book{align-self:flex-end;width:min(980px,96%)}
+  #channels{align-self:flex-start;width:min(1020px,94%);margin-left:3%}
+  footer{margin-top:clamp(56px,8vh,88px)}
+
+  /* inner cards breathe a little more too */
+  .about-grid{gap:20px}
+  .identities{gap:14px}
+  .channel-list{gap:20px}
+
+  /* the book, horizontal: cover | title, author, buttons */
+  .book-cover.has-cover{
+    flex:none;min-height:0;
+    display:grid;align-items:center;align-content:center;justify-content:center;
+    grid-template-columns:200px minmax(0,540px);
+    grid-template-areas:"img heading" "img author" "img actions";
+    column-gap:clamp(36px,5vw,64px);row-gap:18px;
+    padding:40px clamp(36px,5vw,64px);
+    text-align:left;
+  }
+  .book-heading{
+    grid-area:heading;align-items:flex-start;text-align:left;gap:14px;
+  }
+  .book-english{font-size:clamp(38px,4.4vw,56px);line-height:1.12;letter-spacing:.04em}
+  .book-img{grid-area:img;width:100%}
+  .book-author{grid-area:author}
+  .book-actions{grid-area:actions;margin-top:10px;max-width:540px}
+  .book-actions .liquid-btn{min-height:54px}
+
+  @media (max-width:1079px){
+    main.wrap{gap:64px}
+    #about{width:94%}
+    #book{width:100%}
+    #channels{width:97%;margin-left:0}
+    .book-cover.has-cover{grid-template-columns:184px minmax(0,520px)}
+  }
+  @media (max-width:900px){
+    main.wrap{gap:52px}
+    #about{width:calc(100% - 24px)}
+    #book{width:calc(100% - 24px)}
+    #channels{width:100%}
+    footer{margin-top:56px}
+    .book-cover.has-cover{
+      grid-template-columns:168px minmax(0,1fr);
+      column-gap:32px;padding:36px 32px;
+    }
+    .book-english{font-size:clamp(34px,6vw,44px)}
+  }
+  @media (max-width:640px){
+    main.wrap{gap:44px}
+    #about,#book{width:calc(100% - 20px)}
+    footer{margin-top:48px}
+    .about-grid{gap:14px}
+    .channel-list{gap:14px}
+    /* still wide on a phone: cover beside the title,
+       the two buttons sharing one row beneath them */
+    .book-cover.has-cover{
+      grid-template-columns:128px minmax(0,1fr);
+      grid-template-areas:"img heading" "img author" "actions actions";
+      column-gap:24px;row-gap:12px;
+      padding:30px 24px 26px;justify-content:stretch;
+    }
+    .book-heading{gap:10px}
+    .book-english{font-size:clamp(27px,7.4vw,34px)}
+    .book-actions{flex-direction:row;margin-top:6px;max-width:none}
+    .book-actions .liquid-btn{flex:1 1 0;width:auto;min-width:0;padding:14px 10px}
+  }
+  @media (max-width:420px){
+    .book-cover.has-cover{grid-template-columns:104px minmax(0,1fr);column-gap:18px;padding:26px 20px 22px}
+    .book-english{font-size:25px}
+    .book-actions{gap:10px}
+    .book-actions .liquid-btn{font-size:10px;letter-spacing:.13em;gap:8px}
+  }
 </style>
 </head>
 <body>
