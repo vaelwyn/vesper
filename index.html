@@ -1048,6 +1048,20 @@
     );
   }
   .hero-title{text-align:left}
+
+  /* the caption sits directly under the big name, on the same far-left edge */
+  .hero-copy{row-gap:clamp(18px,2.6vh,26px)}
+  .hero-desc-cell{
+    grid-column:1/13;
+    margin-left:calc(
+      max(clamp(20px,2.2vw,32px), calc(env(safe-area-inset-left,0px) + 16px))
+      - max(0px, (100vw - var(--col)) / 2)
+      - var(--gutter)
+    );
+  }
+  @media (max-width:900px){
+    .hero-desc-cell{grid-column:1/-1}
+  }
 </style>
 </head>
 <body>
@@ -1091,12 +1105,6 @@
         <p class="hero-desc">This is not a catalogue of answers. It is the introduction of a mind that
         stays awake with the oldest questions — <em>what is man, what is time,
         and why is there something rather than nothing?</em></p>
-      </div>
-      <div class="hero-cta-cell">
-        <div class="cta-row">
-          <a class="liquid-btn" href="#plates"><span>The plates</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="liquid-btn" href="#about"><span>The thinker</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
       </div>
     </div>
   </div>
