@@ -1062,6 +1062,113 @@
   @media (max-width:900px){
     .hero-desc-cell{grid-column:1/-1}
   }
+
+  /* ===== geometric harmony: wide beside narrow, then mirrored =====
+     The panels no longer stack as equal long slabs. On wide screens
+     they sit in balanced pairs on one twelve-column grid — a wide
+     block beside a narrow one, the next row mirrored — and the
+     closing panel rests centred and shorter. The clear liquid glass,
+     colours, fonts and content are untouched. */
+  main.wrap,footer .wrap{max-width:1160px}
+  main > section{margin-left:0;margin-right:0}
+  .foot{width:min(720px,100%);margin-left:auto;margin-right:auto}
+
+  @media (min-width:1080px){
+    main{
+      display:grid;grid-template-columns:repeat(12,1fr);
+      gap:clamp(18px,2vw,24px);align-items:stretch;
+    }
+    main > section{margin-top:0;padding:clamp(34px,3.4vw,44px)}
+    main > section:nth-of-type(n){margin-left:0;margin-right:0}
+    #about{grid-column:1/8}
+    #plates{grid-column:8/13;display:flex;flex-direction:column}
+    #writings{grid-column:1/6;display:flex;flex-direction:column}
+    #hours{grid-column:6/13;display:flex;flex-direction:column}
+    main > section.closing{grid-column:3/11;padding-bottom:clamp(40px,4vw,52px)}
+    .sec-head{margin-bottom:clamp(24px,3.4vh,34px)}
+    .sec-head h2{font-size:clamp(36px,3.6vw,46px)}
+
+    /* about, inside its wide block: prose beside the five names */
+    .about-grid{grid-template-columns:1.08fr .92fr;gap:12px}
+    .about-prose{padding:26px}
+    .about-prose p{font-size:18px;line-height:1.72;margin-bottom:18px}
+    .about-prose p:first-child{font-size:clamp(24px,2.2vw,28px);line-height:1.42}
+    .identities{gap:8px}
+    .identities li,.identities li:first-child,.identities li:last-child{padding:15px 18px}
+    .identities h3{font-size:23px}
+    .identities p{font-size:16px;line-height:1.55}
+
+    /* plates fill the narrow block beside it, full height */
+    #plates .strips{flex:1;height:auto;min-height:420px}
+
+    /* writings: three equal cards filling the narrow block */
+    #writings .works{flex:1;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:12px}
+    #writings .works li{min-height:0}
+
+    /* hours: two across, the last hour wide beneath them */
+    #hours .timeline{flex:1;grid-template-columns:1fr 1fr;gap:12px}
+    #hours .timeline li{grid-column:span 1;padding:22px}
+    #hours .timeline li:nth-child(5){grid-column:span 2}
+  }
+
+  /* narrower screens: still no equal slabs — each panel takes a
+     different width and offset, and the inner cards pair up */
+  @media (max-width:1079px){
+    #plates{margin-left:9%}
+    #writings{margin-right:16%}
+    #hours{margin-left:6%}
+    main > section.closing{margin-left:9%;margin-right:9%}
+  }
+  @media (max-width:900px){
+    #plates{margin-left:7%}
+    #writings{margin-right:11%}
+    #hours{margin-left:5%}
+    main > section.closing{margin-left:6%;margin-right:6%}
+    /* writings: one wide card, then two side by side */
+    .works{grid-template-columns:1fr 1fr;gap:10px}
+    .works li:first-child{grid-column:span 2}
+    /* hours: pairs, with the last hour wide */
+    .timeline{grid-template-columns:1fr 1fr;gap:10px}
+    .timeline li,.timeline li:nth-child(4){grid-column:span 1;padding:20px}
+    .timeline li:nth-child(5){grid-column:span 2}
+    .timeline .time{font-size:30px}
+    .timeline h3{font-size:22px}
+    .timeline p{font-size:16px;line-height:1.6}
+  }
+  @media (max-width:640px){
+    .works li,.works li:first-child,.works li:last-child{padding:20px}
+    .timeline li,.timeline li:nth-child(4),.timeline li:nth-child(5){padding:18px}
+  }
+
+  /* ===== the sky dissolves: no seam above the name =====
+     The photograph and its clouds now fade into the black on a long,
+     many-stepped curve instead of ending at a straight edge — the
+     cloud layer melts away before it can be clipped, and the image
+     itself thins into darkness and stars. No visible line remains. */
+  .hero-media{
+    -webkit-mask-image:linear-gradient(to bottom,
+      #000 0%,#000 50%,rgba(0,0,0,.97) 60%,rgba(0,0,0,.88) 70%,
+      rgba(0,0,0,.70) 79%,rgba(0,0,0,.47) 87%,rgba(0,0,0,.24) 93%,
+      rgba(0,0,0,.08) 97%,transparent 100%);
+    mask-image:linear-gradient(to bottom,
+      #000 0%,#000 50%,rgba(0,0,0,.97) 60%,rgba(0,0,0,.88) 70%,
+      rgba(0,0,0,.70) 79%,rgba(0,0,0,.47) 87%,rgba(0,0,0,.24) 93%,
+      rgba(0,0,0,.08) 97%,transparent 100%);
+  }
+  .hero-media::after{
+    background:
+      linear-gradient(180deg,rgba(5,5,5,.34) 0%,rgba(5,5,5,.17) 12%,rgba(5,5,5,.05) 24%,transparent 38%),
+      linear-gradient(180deg,transparent 36%,rgba(5,5,5,.10) 56%,rgba(5,5,5,.26) 72%,rgba(5,5,5,.48) 85%,rgba(5,5,5,.74) 94%,var(--black) 100%);
+  }
+  .sky{
+    -webkit-mask-image:linear-gradient(to bottom,
+      transparent 0%,rgba(0,0,0,.45) 6%,#000 15%,#000 56%,
+      rgba(0,0,0,.72) 72%,rgba(0,0,0,.34) 86%,transparent 97%);
+    mask-image:linear-gradient(to bottom,
+      transparent 0%,rgba(0,0,0,.45) 6%,#000 15%,#000 56%,
+      rgba(0,0,0,.72) 72%,rgba(0,0,0,.34) 86%,transparent 97%);
+  }
+  .hero-copy{padding-top:clamp(30px,4.5vh,46px)}
 </style>
 </head>
 <body>
