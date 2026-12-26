@@ -1299,6 +1299,115 @@
     .timeline p{font-size:16px;line-height:1.6}
     footer{margin-top:var(--s2)}
   }
+  /* ===== the mosaic: every empty space put to work =====
+     No panel floats beside a void any more. On wide screens the five
+     blocks interlock on the twelve-column grid and fill it edge to
+     edge: the thinker wide on the left with the plates standing tall
+     beside it, spanning two rows like a column of strata; writings
+     lock in beneath the thinker, answering the plates; hours wide
+     below with the closing standing beside them, its three elements
+     spaced to fill the column. One vertical seam, offset horizontal
+     seams, one gap (24) and one padding rhythm throughout — and
+     every inner card stretches to share its panel's height, so no
+     dead space survives inside a block either. The clear liquid
+     glass, colours, fonts, content and entrance are untouched. */
+  .foot{width:100%}
+
+  @media (min-width:1080px){
+    main{
+      display:grid;grid-template-columns:repeat(12,1fr);
+      gap:var(--s3);align-items:stretch;
+    }
+    main > section{margin:0;padding:40px}
+    main > section:nth-of-type(n){margin-left:0;margin-right:0}
+
+    /* left field, eight columns: thinker, writings, hours */
+    #about{grid-column:1/9;grid-row:1;display:flex;flex-direction:column}
+    #writings{grid-column:1/9;grid-row:2;display:flex;flex-direction:column}
+    #hours{grid-column:1/9;grid-row:3;display:flex;flex-direction:column}
+    /* right field, four columns: plates span two rows, closing stands */
+    #plates{grid-column:9/13;grid-row:1/3;display:flex;flex-direction:column}
+    main > section.closing{
+      grid-column:9/13;grid-row:3;
+      display:flex;flex-direction:column;justify-content:space-between;
+      text-align:left;padding:40px;
+    }
+
+    .sec-head{margin-bottom:var(--s4)}
+    .sec-head h2{font-size:clamp(36px,3.4vw,44px)}
+
+    /* about: prose and the five names share the full height equally */
+    .about-grid{flex:1;grid-template-columns:1fr 1fr;gap:var(--s2);align-items:stretch}
+    .about-prose{display:flex;flex-direction:column;justify-content:center;padding:28px}
+    .about-prose p{font-size:18px;line-height:1.72;margin-bottom:var(--s2)}
+    .about-prose p:first-child{font-size:clamp(24px,2.2vw,28px);line-height:1.42}
+    .about-prose p:last-child{margin-bottom:0}
+    .identities{gap:var(--s1);grid-auto-rows:1fr}
+    .identities li,.identities li:first-child,.identities li:last-child{
+      padding:14px 20px;align-content:center;
+    }
+    .identities h3{font-size:23px}
+    .identities p{font-size:16px;line-height:1.55}
+
+    /* plates: five horizontal strata filling the tall column,
+       each opening vertically under the cursor like a layer of mist.
+       The strata are pinned inside the panel so their photographs
+       never inflate the grid rows — the column takes exactly the
+       height of the thinker and writings beside it. */
+    #plates{position:relative}
+    #plates .strips{
+      position:absolute;left:40px;right:40px;bottom:40px;
+      top:calc(40px + 46px + var(--s4));
+      flex-direction:column;height:auto;min-height:0;gap:var(--s1);
+    }
+    #plates .strip{flex:1 1 0;min-height:0}
+    #plates .strip:hover,#plates .strip:focus-visible,#plates .strip.active{flex:2.4 1 0}
+    #plates .strip .word{
+      left:20px;bottom:14px;transform:none;
+      font-size:clamp(20px,2vw,26px);
+    }
+
+    /* writings: three equal cards filling the row beneath the thinker */
+    #writings .works{flex:1;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;grid-auto-rows:1fr;gap:var(--s1)}
+    #writings .works li{min-height:168px;padding:24px 26px;justify-content:center}
+    #writings .works .kind{font-size:clamp(24px,2.4vw,30px)}
+
+    /* hours: three across, then two wide — rows share the height */
+    #hours .timeline{
+      flex:1;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:var(--s1);
+    }
+    #hours .timeline li{grid-column:span 2;padding:24px;justify-content:space-between}
+    #hours .timeline li:nth-child(4),#hours .timeline li:nth-child(5){grid-column:span 3}
+
+    /* closing: before, invitation and channel spaced down the column */
+    .closing .before{margin:0;font-size:clamp(19px,1.8vw,22px)}
+    .closing h2{
+      margin:var(--s4) 0;max-width:none;
+      font-size:clamp(38px,3.4vw,48px);line-height:1.12;
+    }
+    .closing .cta-row{justify-content:stretch}
+    .closing .liquid-btn{flex:1 1 100%;max-width:none;min-width:0}
+  }
+
+  /* narrower screens: panels take the full width — no side voids —
+     and the inner cards pair up to fill each block */
+  @media (max-width:1079px){
+    #about,#plates,#writings,#hours,main > section.closing{
+      margin-left:0;margin-right:0;
+    }
+    .identities{grid-auto-rows:1fr}
+    .timeline{grid-auto-rows:1fr}
+  }
+  @media (max-width:640px){
+    /* the five names as a mosaic of their own: two across,
+       the last one wide beneath them */
+    .identities{grid-template-columns:1fr 1fr;gap:var(--s1)}
+    .identities li:last-child{grid-column:span 2}
+    .identities h3{font-size:21px}
+    .identities p{font-size:15px;line-height:1.55}
+    .works .kind{font-size:22px}
+    .timeline{grid-auto-rows:auto}
+  }
 </style>
 </head>
 <body>
