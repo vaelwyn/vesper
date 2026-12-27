@@ -1759,6 +1759,7 @@
 .signature-wrap{display:flex;justify-content:center;padding:clamp(28px,5vw,52px) 0 8px}.signature-k{width:min(460px,84vw);height:auto;opacity:.96;clip-path:inset(0 100% 0 0)}.signature-wrap.in .signature-k{animation:sign-draw 2.8s cubic-bezier(.65,0,.35,1) .25s forwards}@keyframes sign-draw{to{clip-path:inset(0 0 0 0)}}@media (prefers-reduced-motion:reduce){.signature-k{clip-path:none}.signature-wrap.in .signature-k{animation:none}}
 .book-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:clamp(18px,3vw,36px);align-items:center}.book-signature{display:flex;align-items:center;justify-content:center}.book-signature img{width:100%;height:auto;clip-path:inset(0 100% 0 0)}.book-signature.in img{animation:sign-draw 3s cubic-bezier(.65,0,.35,1) .3s forwards}@media(max-width:760px){.book-row{grid-template-columns:minmax(0,1fr) minmax(110px,38vw);gap:12px}}
 .book-signature svg{width:100%;height:auto;overflow:visible}.book-signature path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400}.book-signature.in path{animation:sign-stroke 1.15s ease forwards}.book-signature.in path:nth-child(2){animation-delay:1s}.book-signature.in path:nth-child(3){animation-delay:1.9s}.book-signature.in path:nth-child(4){animation-delay:2.8s}@keyframes sign-stroke{to{stroke-dashoffset:0}}
+.book-cover.has-cover{grid-template-columns:190px minmax(0,1fr) minmax(200px,300px);grid-template-areas:"img heading sig" "img author sig" "img actions sig"}.book-signature{grid-area:sig;align-self:center}@media(max-width:900px){.book-cover.has-cover{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"img heading" "img author" "actions sig"}}@media(max-width:640px){.book-cover.has-cover{grid-template-columns:110px minmax(0,1fr);grid-template-areas:"img heading" "img author" "actions actions" "sig sig"}.book-signature svg{width:min(300px,80vw)}}
 </style>
 </head>
 <body>
@@ -1835,7 +1836,7 @@
   <!-- the works: the book -->
   <section id="book">
     <div class="sec-head reveal"><span class="no">§ 02</span><h2>The <em>works</em></h2></div>
-    <div class="book-row"><div class="book-cover has-cover reveal">
+    <div class="book-cover has-cover reveal">
       <div class="book-heading">
         <span class="mono">The book</span>
         <h3 class="book-english">Philosophy of Life</h3>
@@ -1846,7 +1847,7 @@
         <a class="liquid-btn" href="https://vaelwyn.github.io/vesper/philosophy-of-life.pdf" target="_blank" rel="noopener noreferrer"><span>Read the book</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
         <a class="liquid-btn" href="https://vaelwyn.github.io/vesper/philosophy-of-life.pdf" download="philosophy-of-life.pdf" rel="noopener noreferrer"><span>Download</span><span class="arrow" aria-hidden="true">&darr;</span></a>
       </div>
-    </div><div class="book-signature reveal"><svg viewBox="0 0 900 520" role="img" aria-label="Vladimir signature"><path d="M150 390 C70 330 190 110 430 55 C610 15 700 75 610 185 C515 300 275 445 105 470 C25 480 45 415 210 345 C285 313 350 292 390 285"/><path d="M285 390 C420 300 610 190 790 105 C720 175 560 285 430 360 C400 378 375 405 385 430"/><path d="M455 390 C520 300 610 245 665 255 C705 262 675 325 600 390 C650 350 720 320 760 330 C730 360 705 385 735 380 C790 370 835 320 875 335"/><path d="M330 475 C520 420 720 380 880 350"/></svg></div></div>
+    <div class="book-signature reveal"><svg viewBox="0 0 900 520" role="img" aria-label="Vladimir signature"><path d="M150 390 C70 330 190 110 430 55 C610 15 700 75 610 185 C515 300 275 445 105 470 C25 480 45 415 210 345 C285 313 350 292 390 285"/><path d="M285 390 C420 300 610 190 790 105 C720 175 560 285 430 360 C400 378 375 405 385 430"/><path d="M455 390 C520 300 610 245 665 255 C705 262 675 325 600 390 C650 350 720 320 760 330 C730 360 705 385 735 380 C790 370 835 320 875 335"/><path d="M330 475 C520 420 720 380 880 350"/></svg></div></div>
   </section>
 
   <!-- the channels: each named at the top of its card, its button below -->
