@@ -11,7 +11,7 @@
      objects, workers, forms or connections. The entrance is pure CSS and
      the fonts swap in without blocking first paint, so neither depends on
      a script running or a font arriving. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Uz2vQb0s28uWrIfdjW8iQNZbQ3yL96Nmqx49q3T9rE=' 'sha256-s1vkAt0AGb2RDUKDPng8UYdBG4aFpHS5xmulFyjSElE='; style-src 'unsafe-inline'; style-src-attr 'none'; font-src https://fonts.gstatic.com; img-src 'self' data: https://vaelwyn.github.io; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9Uz2vQb0s28uWrIfdjW8iQNZbQ3yL96Nmqx49q3T9rE=' 'sha256-s1vkAt0AGb2RDUKDPng8UYdBG4aFpHS5xmulFyjSElE=' 'sha256-J6oXlpZzMoiKe6+HlcUvu/I0Eey5PLh9Sag3lx3DfaI='; style-src 'unsafe-inline'; style-src-attr 'none'; font-src https://fonts.gstatic.com; img-src 'self' data: https://vaelwyn.github.io; connect-src https://api.open-meteo.com; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <!-- No device or browser capability is used, so every one is refused.
      Permissions-Policy, X-Content-Type-Options: nosniff and frame-ancestors
@@ -1782,9 +1782,14 @@ section{width:100%!important;margin:0!important}
 .book-signature{align-self:center!important}
 .hero{min-height:72svh!important}
 }
+#modebar{position:fixed;top:16px;right:16px;z-index:99;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25)}
+#modebar button{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;padding:6px 10px;border-radius:999px}
+body.day{background:linear-gradient(#bfe3ff,#f6ecd7 55%,#fff)!important;color:#1c2430!important}
+body.day .glass,body.day .channel-card,body.day .book-cover{background:rgba(255,255,255,.45)!important;color:#1c2430!important}
+#rain{position:fixed;inset:0;pointer-events:none;z-index:98;display:none}
 </style>
 </head>
-<body>
+<body><div id="modebar"><button id="daybtn" aria-label="Day">☀️</button><button id="nightbtn" aria-label="Night">🌙</button></div><canvas id="rain"></canvas>
 
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="curtain-word">
@@ -2000,5 +2005,13 @@ section{width:100%!important;margin:0!important}
   }
 })();
 </script>
-</body>
+<script>
+const setMode=d=>document.body.classList.toggle('day',d);
+setMode(new Date().getHours()>=6&&new Date().getHours()<18);
+daybtn.onclick=()=>{setMode(true);birds()};
+nightbtn.onclick=()=>setMode(false);
+function birds(){try{const c=new AudioContext();[0,.4,.9].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(2400,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(3200,c.currentTime+t+.15);g.gain.value=.04;o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2)})}catch(e){}}
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async pos=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&current=weather_code`);const j=await r.json();if([51,53,55,61,63,65,80,81,82].includes(j.current.weather_code))startRain()}catch(e){}});
+function startRain(){const cv=rain,cx=cv.getContext('2d');cv.style.display='block';cv.width=innerWidth;cv.height=innerHeight;const drops=Array.from({length:140},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,l:10+Math.random()*18}));(function draw(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='rgba(180,210,255,.55)';drops.forEach(d=>{cx.beginPath();cx.moveTo(d.x,d.y);cx.lineTo(d.x-2,d.y+d.l);cx.stroke();d.y+=14;if(d.y>cv.height)d.y=-20});requestAnimationFrame(draw)})()}
+</script></body>
 </html>
