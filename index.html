@@ -1797,9 +1797,16 @@ body.day .glass,body.day .channel-card,body.day .book-cover,body.day .identities
 body.day #modebar{background:#e5e7eb}
 body.day #daybtn{background:#fff;color:#f59e0b!important;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 body:not(.day) #nightbtn{background:#222;color:#fff!important}
+#modebar{position:fixed;top:16px;right:16px;width:92px;height:40px;border-radius:999px;background:rgba(40,40,45,.65);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.35);display:flex;align-items:center;padding:4px;z-index:99}
+#modebar .knob{position:absolute;width:34px;height:34px;border-radius:50%;background:#222;right:4px;transition:.35s;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+body.day #modebar{background:rgba(235,238,242,.75)}
+body.day #modebar .knob{right:54px;background:#fff}
+#modebar button{position:relative;z-index:1;flex:1;border:0;background:transparent;font-size:17px;cursor:pointer;color:#9ca3af!important}
+body.day #daybtn{color:#f59e0b!important}
+body:not(.day) #nightbtn{color:#fff!important}
 </style>
 </head>
-<body><div id="modebar"><button id="daybtn" aria-label="Day">○</button><button id="nightbtn" aria-label="Night">◐</button></div><canvas id="rain"></canvas>
+<body><div id="modebar"><span class="knob"></span><button id="daybtn">☀</button><button id="nightbtn">☾</button></div><canvas id="rain"></canvas>
 
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="curtain-word">
