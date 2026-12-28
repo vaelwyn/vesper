@@ -1787,9 +1787,14 @@ section{width:100%!important;margin:0!important}
 body.day{background:linear-gradient(#bfe3ff,#f6ecd7 55%,#fff)!important;color:#1c2430!important}
 body.day .glass,body.day .channel-card,body.day .book-cover{background:rgba(255,255,255,.45)!important;color:#1c2430!important}
 #rain{position:fixed;inset:0;pointer-events:none;z-index:98;display:none}
+#modebar button{color:#fff!important}
+body.day,body.day main,body.day section,body.day .hero{background:transparent!important;color:#1c2430!important}
+body.day::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#9fd0ff,#eaf6ff 45%,#fff4dc)}
+body.day *{color:#1c2430!important;border-color:rgba(28,36,48,.25)!important}
+body.day .glass,body.day .channel-card,body.day .book-cover,body.day .identities li{background:rgba(255,255,255,.5)!important}
 </style>
 </head>
-<body><div id="modebar"><button id="daybtn" aria-label="Day">☀️</button><button id="nightbtn" aria-label="Night">🌙</button></div><canvas id="rain"></canvas>
+<body><div id="modebar"><button id="daybtn" aria-label="Day">○</button><button id="nightbtn" aria-label="Night">◐</button></div><canvas id="rain"></canvas>
 
 <div class="curtain" id="curtain" aria-hidden="true">
   <div class="curtain-word">
