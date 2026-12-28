@@ -1792,6 +1792,11 @@ body.day,body.day main,body.day section,body.day .hero{background:transparent!im
 body.day::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#9fd0ff,#eaf6ff 45%,#fff4dc)}
 body.day *{color:#1c2430!important;border-color:rgba(28,36,48,.25)!important}
 body.day .glass,body.day .channel-card,body.day .book-cover,body.day .identities li{background:rgba(255,255,255,.5)!important}
+#modebar{width:88px;height:36px;padding:3px;background:rgba(60,60,60,.55);border-radius:999px}
+#modebar button{flex:1;font-size:16px;color:#fff!important}
+body.day #modebar{background:#e5e7eb}
+body.day #daybtn{background:#fff;color:#f59e0b!important;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body:not(.day) #nightbtn{background:#222;color:#fff!important}
 </style>
 </head>
 <body><div id="modebar"><button id="daybtn" aria-label="Day">○</button><button id="nightbtn" aria-label="Night">◐</button></div><canvas id="rain"></canvas>
