@@ -1762,6 +1762,7 @@
 .book-cover.has-cover{grid-template-columns:190px minmax(0,1fr) minmax(200px,300px);grid-template-areas:"img heading sig" "img author sig" "img actions sig"}.book-signature{grid-area:sig;align-self:center}@media(max-width:900px){.book-cover.has-cover{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"img heading" "img author" "actions sig"}}@media(max-width:640px){.book-cover.has-cover{grid-template-columns:110px minmax(0,1fr);grid-template-areas:"img heading" "img author" "actions actions" "sig sig"}.book-signature svg{width:min(300px,80vw)}}
 .book-actions{display:flex;gap:14px}.book-actions .liquid-btn{flex:1 1 0;min-width:0;min-height:52px;padding:14px 24px}
 .book-actions .liquid-btn{white-space:nowrap;letter-spacing:.12em;padding:14px 16px;font-size:10px}
+.book-actions{flex-direction:column}.book-actions .liquid-btn{width:100%;flex:none}
 </style>
 </head>
 <body>
